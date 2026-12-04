@@ -1,0 +1,17 @@
+name: Temperature Update
+
+on:
+  repository_dispatch:
+    types: [temperature]
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show temperature
+        run: |
+          echo "Temperature received:"
+          echo "${{ github.event.client_payload.temperature }}"
