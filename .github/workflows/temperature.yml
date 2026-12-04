@@ -33,7 +33,7 @@ jobs:
                  "temperature": ($temp | tonumber),
                  "timestamp": $time
              }]' \
-             History.JSON > History.tmp
+             history.json > history.tmp
 
           mv history.tmp history.json
 
@@ -42,7 +42,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add Current.JSON History.JSON
+          git add current.json history.json
 
           git diff --staged --quiet || git commit -m "Update temperature reading"
 
