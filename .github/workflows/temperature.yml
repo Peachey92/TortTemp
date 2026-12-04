@@ -15,21 +15,34 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Update current.json
+      - name: Update files
         run: |
+          TEMP="${{ github.event.client_payload.temperature }}"
+          TIME=$(date -u +'%Y-%m-%dT%H:%M:%SZ')
+
           cat > current.json << EOF
           {
-            "temperature": ${{ github.event.client_payload.temperature }},
-            "timestamp": "$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            "temperature": ${TEMP},
+            "timestamp": "${TIME}"
           }
           EOF
+
+          jq --arg temp "${TEMP}" \
+             --arg time "${TIME}" \
+             '. += [{
+                 "temperature": ($temp | tonumber),
+                 "timestamp": $time
+             }]' \
+             history.json > history.tmp
+
+          mv history.tmp history.json
 
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add current.json
+          git add current.json history.json
 
           git diff --staged --quiet || git commit -m "Update temperature reading"
 
