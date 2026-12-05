@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>TortTemp</title>
+<title>Temp Monitor</title>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -55,7 +55,7 @@ canvas {
 <body>
 
 <div class="card">
-    <h1>🐢 TortTemp</h1>
+    <h1>🐢 Temp Monitor</h1>
 
     <div id="temperature" class="temperature">
         Loading...
@@ -78,7 +78,7 @@ canvas {
 async function loadData() {
 
     // Current data
-    const currentResponse = await fetch('../current.json');
+    const currentResponse = await fetch('/TortTemp/current.json');
     const current = await currentResponse.json();
 
     const temp = current.temperature;
@@ -111,7 +111,7 @@ async function loadData() {
     statusElement.className = statusClass;
 
     // History data
-    const historyResponse = await fetch('../history.json');
+    const historyResponse = await fetch('/TortTemp/history.json');
     const history = await historyResponse.json();
 
     const labels = history.map(entry =>
