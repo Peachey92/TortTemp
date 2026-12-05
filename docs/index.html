@@ -87,7 +87,7 @@ async function loadData() {
         temp.toFixed(1) + '°C';
 
     document.getElementById('updated').innerText =
-        'Last Update: ' + current.timestamp;
+        'Last Update: ' + updateTime.toLocaleString('en-GB');
 
     let statusText = '';
     let statusClass = '';
