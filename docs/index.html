@@ -1,10 +1,156 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Tortoise Temperature Monitor</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TortTemp</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #f5f5f5;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.temperature {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.safe {
+    color: green;
+}
+
+.low {
+    color: orange;
+}
+
+.high {
+    color: #d97706;
+}
+
+.critical {
+    color: red;
+}
+
+canvas {
+    background: white;
+}
+</style>
 </head>
+
 <body>
-    <h1>Tortoise Temperature Monitor</h1>
-    <p>Waiting for first reading...</p>
+
+<div class="card">
+    <h1>🐢 TortTemp</h1>
+
+    <div id="temperature" class="temperature">
+        Loading...
+    </div>
+
+    <h2 id="status">
+        Loading...
+    </h2>
+
+    <p id="updated"></p>
+</div>
+
+<div class="card">
+    <h2>Temperature History</h2>
+    <canvas id="tempChart"></canvas>
+</div>
+
+<script>
+
+async function loadData() {
+
+    // Current data
+    const currentResponse = await fetch('../current.json');
+    const current = await currentResponse.json();
+
+    const temp = current.temperature;
+
+    document.getElementById('temperature').innerText =
+        temp.toFixed(1) + '°C';
+
+    document.getElementById('updated').innerText =
+        'Last Update: ' + current.timestamp;
+
+    let statusText = '';
+    let statusClass = '';
+
+    if (temp < 0) {
+        statusText = 'CRITICAL';
+        statusClass = 'critical';
+    } else if (temp < 3) {
+        statusText = 'TOO COLD';
+        statusClass = 'low';
+    } else if (temp <= 10) {
+        statusText = 'IDEAL';
+        statusClass = 'safe';
+    } else {
+        statusText = 'TOO WARM';
+        statusClass = 'high';
+    }
+
+    const statusElement = document.getElementById('status');
+    statusElement.innerText = statusText;
+    statusElement.className = statusClass;
+
+    // History data
+    const historyResponse = await fetch('../history.json');
+    const history = await historyResponse.json();
+
+    const labels = history.map(entry =>
+        new Date(entry.timestamp).toLocaleString()
+    );
+
+    const temperatures = history.map(entry =>
+        entry.temperature
+    );
+
+    new Chart(
+        document.getElementById('tempChart'),
+        {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Temperature °C',
+                    data: temperatures,
+                    borderWidth: 2,
+                    tension: 0.2
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: false
+                    }
+                }
+            }
+        }
+    );
+
+}
+
+loadData();
+
+</script>
+
 </body>
 </html>
