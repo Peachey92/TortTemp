@@ -85,6 +85,8 @@ async function loadData() {
 
     document.getElementById('temperature').innerText =
         temp.toFixed(1) + '°C';
+    
+    const updateTime = new Date(current.timestamp);
 
     document.getElementById('updated').innerText =
         'Last Update: ' + updateTime.toLocaleString('en-GB');
