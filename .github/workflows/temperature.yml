@@ -20,7 +20,7 @@ jobs:
           TEMP="${{ github.event.client_payload.temperature }}"
           TIME=$(date -u +'%Y-%m-%dT%H:%M:%SZ')
 
-          cat > current.json << EOF
+          cat > docs/current.json << EOF
           {
             "temperature": ${TEMP},
             "timestamp": "${TIME}"
@@ -33,16 +33,16 @@ jobs:
                  "temperature": ($temp | tonumber),
                  "timestamp": $time
              }]' \
-             history.json > history.tmp
+             docs/history.json > history.tmp
 
-          mv history.tmp history.json
+          mv history.tmp docs/history.json
 
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add current.json history.json
+          git add docs/current.json docs/history.json
 
           git diff --staged --quiet || git commit -m "Update temperature reading"
 
