@@ -78,7 +78,7 @@ canvas {
 async function loadData() {
 
     // Current data
-    const currentResponse = await fetch('/TortTemp/current.json');
+    const currentResponse = await fetch('current.json');
     const current = await currentResponse.json();
 
     const temp = current.temperature;
@@ -111,7 +111,7 @@ async function loadData() {
     statusElement.className = statusClass;
 
     // History data
-    const historyResponse = await fetch('/TortTemp/history.json');
+    const historyResponse = await fetch('history.json');
     const history = await historyResponse.json();
 
     const labels = history.map(entry =>
