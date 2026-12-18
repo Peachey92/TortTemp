@@ -3322,5 +3322,9 @@
   {
     "temperature": 10.0625,
     "timestamp": "2026-12-18T14:27:48Z"
+  },
+  {
+    "temperature": 10,
+    "timestamp": "2026-12-18T14:47:48Z"
   }
 ]
