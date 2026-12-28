@@ -1,0 +1,7 @@
+========================================
+Diagnostic report received: 2026-12-28T17:32:08Z
+uptime_ms=1099 | DEVICE_BOOT RESET_REASON=1
+uptime_ms=3146 | WIFI_CONNECTED IP=192.168.4.43
+uptime_ms=1099 | DEVICE_BOOT RESET_REASON=1
+uptime_ms=4148 | WIFI_CONNECTED IP=192.168.4.43
+
