@@ -95,3 +95,10 @@ Diagnostic report received: 2026-12-28T17:52:40Z
 uptime_ms=1099 | DEVICE_BOOT RESET_REASON=1
 uptime_ms=10147 | WIFI_CONNECTED IP=192.168.4.43
 
+========================================
+Diagnostic report received: 2026-12-28T17:53:41Z
+uptime_ms=1165 | DEVICE_BOOT RESET_REASON=1
+uptime_ms=1165 | DEVICE_BOOT RESET_REASON=1
+uptime_ms=3213 | WIFI_CONNECTED IP=192.168.4.43
+uptime_ms=3218 | SENSOR_READ_FAILED
+
