@@ -110,3 +110,7 @@ uptime_ms=6901 | SENSOR_READ_FAILED
 Diagnostic report received: 2026-12-28T18:15:25Z
 uptime_ms=6382 | SENSOR_READ_FAILED
 
+========================================
+Diagnostic report received: 2026-12-28T18:56:30Z
+uptime_ms=20154 | TIME_SYNC_FAILED
+
