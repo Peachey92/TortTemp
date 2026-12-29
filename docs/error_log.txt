@@ -140,3 +140,8 @@ uptime_ms=24167 | TIME_SYNC_FAILED
 uptime_ms=14155 | TIME_SYNC_FAILED
 uptime_ms=24169 | TIME_SYNC_FAILED
 
+========================================
+Diagnostic report received: 2026-12-29T08:03:07Z
+uptime_ms=13154 | TIME_SYNC_FAILED
+uptime_ms=23167 | TIME_SYNC_FAILED
+
